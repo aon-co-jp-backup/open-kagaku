@@ -108,7 +108,7 @@ async function postJson(path, body) {
 document.getElementById("formula-btn").addEventListener("click", async () => {
   const el = document.getElementById("formula-result");
   el.textContent = "検索中... / Looking up...";
-  const { data } = await postJson("v1/molecular-formula", { ingredient_name: document.getElementById("formula-name").value });
+  const { data } = await postJson("open_kagaku.Kagaku/MolecularFormula", { ingredient_name: document.getElementById("formula-name").value });
   el.textContent = data.ok ? `分子式 / Formula: ${data.formula}` : `エラー / Error: ${data.error}`;
 });
 
@@ -117,7 +117,7 @@ document.getElementById("formulation-btn").addEventListener("click", async () =>
   el.textContent = "チェック中... / Checking...";
   const chemNames = splitList(document.getElementById("formulation-chem").value);
   const kampo = document.getElementById("formulation-kampo").value.trim() || null;
-  const { data } = await postJson("v1/formulation/check", { chemical_ingredient_names: chemNames, kampo_formula_name: kampo });
+  const { data } = await postJson("open_kagaku.Kagaku/FormulationCheck", { chemical_ingredient_names: chemNames, kampo_formula_name: kampo });
   if (!data.ok) { el.textContent = `エラー / Error: ${data.error}`; el.classList.remove("warn"); return; }
   const warn = data.duplicate_drug_class_warnings.length > 0;
   el.classList.toggle("warn", warn);
@@ -132,7 +132,7 @@ document.getElementById("kampo-overlap-btn").addEventListener("click", async () 
   const el = document.getElementById("kampo-overlap-result");
   el.textContent = "チェック中... / Checking...";
   const names = splitList(document.getElementById("kampo-overlap-names").value);
-  const { data } = await postJson("v1/kampo/overlap-check", { formula_names: names });
+  const { data } = await postJson("open_kagaku.Kagaku/KampoOverlapCheck", { formula_names: names });
   if (!data.ok) { el.textContent = `エラー / Error: ${data.error}`; el.classList.remove("warn"); return; }
   el.classList.toggle("warn", data.warning);
   el.textContent = data.warning ? `⚠ ${data.message_ja}\n\n${data.message_en}` : "甘草の重複は検出されませんでした / No glycyrrhiza overlap detected.";
@@ -142,7 +142,7 @@ document.getElementById("recommend-btn").addEventListener("click", async () => {
   const el = document.getElementById("recommend-result");
   el.textContent = "確認中... / Checking...";
   const categories = splitCategoryList(document.getElementById("recommend-categories").value);
-  const { data } = await postJson("v1/kampo/recommend", { categories });
+  const { data } = await postJson("open_kagaku.Kagaku/KampoRecommend", { categories });
   if (!data.ok) { el.textContent = `エラー / Error: ${data.error}`; return; }
   el.textContent = data.single_formula_available ? `${data.message_ja}\n\n${data.message_en}` : `${data.message_ja}\n\n${data.message_en}`;
 });
@@ -152,7 +152,7 @@ document.getElementById("vitamin-btn").addEventListener("click", async () => {
   el.textContent = "チェック中... / Checking...";
   const item = document.getElementById("vitamin-item").value;
   const sources = splitCategoryList(document.getElementById("vitamin-sources").value).map(Number).filter((n) => !Number.isNaN(n));
-  const { data } = await postJson("v1/vitamin/check", { item, intake_sources_mg: sources });
+  const { data } = await postJson("open_kagaku.Kagaku/VitaminCheck", { item, intake_sources_mg: sources });
   if (!data.ok) { el.textContent = `エラー / Error: ${data.error}`; el.classList.remove("warn"); return; }
   el.classList.toggle("warn", data.warning);
   el.textContent = data.warning

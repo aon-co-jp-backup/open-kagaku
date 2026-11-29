@@ -246,13 +246,13 @@ async fn main() {
     let app = Route::new()
         .at("/", get(handler_fn(move |_req, _p| async move { index().await })))
         .at("/healthz", get(handler_fn(move |_req, _p| async move { healthz().await })))
-        .at("/v1/molecular-formula", post(handler_fn(move |req, _p| async move { molecular_formula_lookup(req).await })))
-        .at("/v1/otc-ingredients", get(handler_fn(move |_req, _p| async move { list_otc_ingredients().await })))
-        .at("/v1/kampo-formulas", get(handler_fn(move |_req, _p| async move { list_kampo_formulas().await })))
-        .at("/v1/formulation/check", post(handler_fn(move |req, _p| async move { check_formulation(req).await })))
-        .at("/v1/kampo/overlap-check", post(handler_fn(move |req, _p| async move { check_kampo_overlap(req).await })))
-        .at("/v1/kampo/recommend", post(handler_fn(move |req, _p| async move { recommend_kampo(req).await })))
-        .at("/v1/vitamin/check", post(handler_fn(move |req, _p| async move { check_vitamin_intake(req).await })));
+        .at("/open_kagaku.Kagaku/MolecularFormula", post(handler_fn(move |req, _p| async move { molecular_formula_lookup(req).await })))
+        .at("/open_kagaku.Kagaku/ListOtcIngredients", post(handler_fn(move |_req, _p| async move { list_otc_ingredients().await })))
+        .at("/open_kagaku.Kagaku/ListKampoFormulas", post(handler_fn(move |_req, _p| async move { list_kampo_formulas().await })))
+        .at("/open_kagaku.Kagaku/FormulationCheck", post(handler_fn(move |req, _p| async move { check_formulation(req).await })))
+        .at("/open_kagaku.Kagaku/KampoOverlapCheck", post(handler_fn(move |req, _p| async move { check_kampo_overlap(req).await })))
+        .at("/open_kagaku.Kagaku/KampoRecommend", post(handler_fn(move |req, _p| async move { recommend_kampo(req).await })))
+        .at("/open_kagaku.Kagaku/VitaminCheck", post(handler_fn(move |req, _p| async move { check_vitamin_intake(req).await })));
 
     println!("open-kagaku server listening on http://{addr}/");
     let (bound_addr, handle) = Server::new(TcpListener::bind(addr)).run(app).await.expect("failed to bind local server (is the port already in use?)");
